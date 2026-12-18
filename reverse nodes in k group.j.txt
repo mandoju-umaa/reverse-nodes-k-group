@@ -1,0 +1,35 @@
+class Solution {
+    public ListNode reverseKGroup(ListNode head, int k) {
+        if (head == null || k == 1) return head;
+
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode prevGroupTail = dummy;
+
+        while (true){
+            ListNode kthNode = getkthNode(prevGroupTail,k);
+            if (kthNode == null) break;
+
+            ListNode nextGroupHead =kthNode.next;
+            ListNode groupHead = prevGroupTail.next;
+            ListNode prev = nextGroupHead;
+            ListNode curr = groupHead;
+            while (curr != nextGroupHead){
+                ListNode temp =  curr.next;
+                curr.next = prev;
+                prev = curr;
+                curr = temp;
+            }
+            prevGroupTail.next = kthNode;
+            prevGroupTail = groupHead;
+        }
+        return dummy.next;
+    }
+    private ListNode getkthNode(ListNode curr,int k){
+        while (curr != null && k>0){
+            curr = curr.next;
+            k--;
+        }
+        return curr;
+    }
+}
